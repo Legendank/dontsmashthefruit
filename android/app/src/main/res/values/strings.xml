@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Don\'t Smash the Fruit</string>
+    <string name="title_activity_main">Don\'t Smash the Fruit</string>
+    <string name="package_name">com.notsoseriouslabs.dontsmashthefruit</string>
+    <string name="custom_url_scheme">com.notsoseriouslabs.dontsmashthefruit</string>
+</resources>

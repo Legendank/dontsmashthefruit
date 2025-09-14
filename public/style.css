@@ -1,0 +1,77 @@
+:root { --controls-h: 96px; }
+
+:root { --controls-h: 96px; }
+
+body {
+    margin: 0;
+    padding: 0 !important; /* override any inline body padding */
+    background-color: #000; /* remove bright gutters */
+    font-family: Arial, sans-serif;
+    touch-action: none; /* help prevent scroll/zoom during gameplay */
+    overscroll-behavior: none;
+}
+
+/* Canvas fit strategy: fill width, keep 4:3 height, and never exceed viewport height minus controls */
+.game-container {
+    position: fixed;
+    top: env(safe-area-inset-top, 0);
+    left: env(safe-area-inset-left, 0);
+    right: env(safe-area-inset-right, 0);
+    bottom: env(safe-area-inset-bottom, 0);
+    width: 100vw;
+    height: 100dvh;
+}
+
+/* Removed height reduction for has-controls to keep full-bleed canvas */
+
+.score-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    z-index: 10;
+}
+
+#gameCanvas {
+    background-color: #87CEEB;
+    width: 100%;
+    height: 100%;
+    display: block; /* eliminate inline gaps */
+}
+
+/* Mobile on-screen controls */
+.mobile-controls {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: env(safe-area-inset-bottom, 0);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    gap: 12px;
+    pointer-events: none; /* enable only buttons to receive events */
+}
+
+/* Hide the mobile button bar by default; we'll use gesture controls */
+.mobile-controls { display: none; }
+
+.mobile-controls .control-btn {
+    pointer-events: auto;
+    flex: 1 1 0;
+    font-size: 24px;
+    padding: 14px 0;
+    border: none;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    backdrop-filter: blur(6px);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-controls .control-btn:active {
+    transform: scale(0.98);
+    background: rgba(0,0,0,0.5);
+}

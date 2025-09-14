@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>Don't Smash the Fruit!</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #testButtons {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+        }
+        
+        #testButtons button {
+            padding: 5px 10px;
+            margin: 5px;
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        #testButtons button:hover {
+            background-color: #e64a19;
+        }
+        /* Simple safe-area support for iOS */
+        body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="score-container" style="display: none;">
+            <span>Score: </span><span id="score">0</span>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+    </div>
+    
+    <!-- Mobile on-screen controls -->
+    <div id="mobileControls" class="mobile-controls" aria-hidden="true">
+        <button class="control-btn" data-action="left" aria-label="Move Left">⟵</button>
+        <button class="control-btn" data-action="jump" aria-label="Jump">⤴</button>
+        <button class="control-btn" data-action="right" aria-label="Move Right">⟶</button>
+    </div>
+    
+    <script src="game.js"></script>
+    <script src="game_functions.js"></script>
+    <script src="boss.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+:root { --controls-h: 96px; }
+
+body {
+    margin: 0;
+    padding: 0 !important; /* override any inline padding from HTML */
+    background-color: #000; /* remove gutters visibility */
+    font-family: Arial, sans-serif;
+    touch-action: none; /* help prevent scroll/zoom during gameplay */
+    overscroll-behavior: none;
+}
+
+.game-container {
+    position: fixed;
+    top: env(safe-area-inset-top, 0);
+    left: env(safe-area-inset-left, 0);
+    right: env(safe-area-inset-right, 0);
+    bottom: env(safe-area-inset-bottom, 0);
+    width: 100vw;
+    height: 100vh;
+}
+
+.score-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    z-index: 10;
+}
+
+#gameCanvas {
+    background-color: #87CEEB;
+    width: 100%;
+    height: 100%;
+    display: block; /* remove any inline gaps */
+}
+
+/* Mobile on-screen controls */
+.mobile-controls {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: env(safe-area-inset-bottom, 0);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    gap: 12px;
+    pointer-events: none; /* enable only buttons to receive events */
+}
+
+/* When controls are visible, reduce the canvas area to avoid overlap */
+body.has-controls .game-container {
+    height: min(calc(100vh - var(--controls-h)), calc(100vw * (3 / 4)));
+}
+
+.mobile-controls .control-btn {
+    pointer-events: auto;
+    flex: 1 1 0;
+    font-size: 24px;
+    padding: 14px 0;
+    border: none;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    backdrop-filter: blur(6px);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-controls .control-btn:active {
+    transform: scale(0.98);
+    background: rgba(0,0,0,0.5);
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy • Don't Smash the Fruit</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6;margin:0;background:#fafafa;color:#222}
+    header{background:#111;color:#fff;padding:32px 16px}
+    main{max-width:900px;margin:0 auto;padding:24px 16px}
+    h1{margin:0 0 8px 0;font-size:28px}
+    h2{margin-top:28px}
+    .card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+    footer{max-width:900px;margin:24px auto 48px;padding:0 16px;color:#666;font-size:14px}
+    a{color:#0b69ff;text-decoration:none}
+    a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Privacy Policy</h1>
+    <div>Don't Smash the Fruit</div>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Overview</h2>
+      <p>
+        Don't Smash the Fruit is a standalone, offline mobile game. The app does not
+        collect, transmit, store, or share any personal data. All gameplay occurs entirely on your device.
+      </p>
+
+      <h2>Data Collection</h2>
+      <ul>
+        <li><strong>Personal Data:</strong> Not collected.</li>
+        <li><strong>Usage Analytics:</strong> Not collected.</li>
+        <li><strong>Crash Reports:</strong> Not collected.</li>
+        <li><strong>Advertising Identifiers:</strong> Not used.</li>
+      </ul>
+
+      <h2>Network Access</h2>
+      <p>
+        The app does not require internet access and does not make network requests. The Android build does not request the INTERNET permission.
+      </p>
+
+      <h2>Local Storage</h2>
+      <p>
+        The game may store minimal, non-personal game state (e.g., options or achievements) locally on your device to support gameplay. This data never leaves your device.
+      </p>
+
+      <h2>Children's Privacy</h2>
+      <p>
+        This app is suitable for general audiences. Because no data is collected, there is no collection of data from children.
+      </p>
+
+      <h2>Changes to this Policy</h2>
+      <p>
+        If the app's behavior changes in the future (e.g., adding online features), this policy will be updated accordingly. The updated policy will be posted at the same URL.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        If you have any questions about this policy, please contact: <a href="mailto:support@notsoseriouslabs.com">support@notsoseriouslabs.com</a>
+      </p>
+    </div>
+  </main>
+  <footer>
+    <div>Last updated: <span id="lu"></span></div>
+  </footer>
+  <script>
+    // Set to today's date in a friendly format
+    try{document.getElementById('lu').textContent=new Date().toLocaleDateString()}catch(e){}
+  </script>
+</body>
+</html>

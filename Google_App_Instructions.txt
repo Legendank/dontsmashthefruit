@@ -1,0 +1,74 @@
+Recommended actions
+
+Set a unique package ID and app name
+File: capacitor.config.json
+Set appId to a unique reverse-DNS string (example: com.yourname.dontsmashthefruit).
+Set appName to the store title you want (you can change the Play listing title later).
+Then run: npx cap sync android
+Prepare store-ready app assets
+App icon (high-res): 512x512 PNG (no rounded corners, no transparency recommended).
+Feature graphic: 1024x500 PNG (landscape banner).
+Phone screenshots: at least 2; 1080p portrait is good (e.g., 1080x1920).
+Optional: Tablet screenshots (if you want to target tablets too).
+Adaptive app icon and splash (optional but recommended):
+Install generator: npm i -D @capacitor/assets
+Create a square 1024x1024 source icon and a large splash background (e.g., 2732x2732).
+Generate: npx capacitor-assets generate --android --iconPath path/to/icon.png --splashPath path/to/splash.png
+Configure Android project settings
+Open Android Studio: npx cap open android
+In 
+android/app/build.gradle
+:
+Set applicationId (must match capacitor.config.json appId).
+Set versionCode (integer) and versionName (e.g., "1.0.0"). Increment versionCode for every release.
+Make sure minSdkVersion and targetSdkVersion meet Play’s current requirements (target usually must be the latest API level).
+Ensure permissions are minimal. You likely don’t need special permissions for your game.
+App signing with Google Play (recommended)
+Create a Google Play Developer account if you haven’t: pay one-time $25 fee.
+In Play Console, create a new app → select “Game”, default language, etc.
+Enroll in “App Signing by Google Play”.
+Generate an upload keystore (on Windows):
+keytool -genkeypair -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+In Android Studio, set signing for the release build using that keystore (or use Gradle signing configs).
+Build a release Android App Bundle (AAB)
+In Android Studio: Build → Generate Signed Bundle/APK → Android App Bundle → Release → choose upload keystore → Finish.
+Or via terminal in android/: gradlew.bat bundleRelease
+Output AAB path: android/app/build/outputs/bundle/release/app-release.aab
+Upload to Google Play Console
+Go to your app → Production (or Internal Testing first) → Create a new release → Upload the .aab.
+Complete all required forms:
+App details: store listing, short/long description, category (Game → Arcade or Action), contact email/website.
+High-res icon (512x512), feature graphic (1024x500), screenshots.
+Content rating questionnaire.
+Data Safety: declare what data you collect (likely none) and if you share it (likely no).
+Privacy Policy URL: even if you collect no data, supply a simple policy (can be a basic static web page).
+Target audience and Families policy (if targeting kids, extra steps apply).
+Resolve Pre-launch report issues if any.
+Testing Strategy (highly recommended)
+Use Internal Testing first:
+Add testers (via email list) and distribute quickly.
+Test install/update flows, crashes, and audio behavior on multiple devices.
+Promote to Closed or Production when satisfied.
+Versioning and updates
+For every update:
+Bump versionCode (always higher than last).
+Optionally update versionName (e.g., 1.0.1).
+Rebuild AAB and upload as a new release.
+Optional but useful
+Crash reporting/analytics: Add Firebase Crashlytics/Analytics if desired.
+In-app review prompts: later, add the in-app review API.
+Leaderboard/achievements: if you want Google Play Games integration later.
+Quick sanity checklist before first release
+
+Unique package ID (applicationId/appId).
+VersionCode set to 1 (or higher) and will increment on future releases.
+Icons, feature graphic, screenshots uploaded.
+Data Safety and Content Rating complete.
+Privacy policy URL provided.
+AAB uploaded, no signing errors, release notes added (even a short note).
+Internal testing build confirmed installs/launches fine.
+If you want, I can:
+
+Set appId and bump versionCode/versionName for you now.
+Add a simple privacy-policy.html in public/ and help you host it (e.g., GitHub Pages) and link it in the Play Console.
+Generate adaptive icons and splash with the @capacitor/assets tool if you provide a preferred 1024x1024 icon image.
